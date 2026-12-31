@@ -41,3 +41,10 @@ for k in range(1500):
         emp=1-np.clip((T[:,None]-a)/w,0,1).mean(1); true=1-np.where(T>w,T-w/2,T*T/(2*w)); best=max(best,abs(emp-true).max())
     viol+=best>ks[k]+1e-9; worst=max(worst,best/ks[k])
 print('eps(20)=%.3f'%eps,'DKW coverage miss',(ks>eps).mean(),'sup_g exceeds KS in',viol,'of 1500, max ratio %.3f'%worst)
+# complement identity: 1 - F_mu = P{t <=_mu X} + E[E_g(X, t)], and the examples of Bayramoglu (2022)
+for n_,(g_,_,_) in G.items():
+    X_=rng.random(5000); t_=.55; below=np.where(X_<=t_,g_(np.maximum(t_-X_,0)),0.); above=np.where(X_>=t_,g_(np.maximum(X_-t_,0)),0.)
+    print(f'{n_:8} complement identity',np.isclose(1-below.mean(),above.mean()+(1-g_(abs(X_-t_))).mean()))
+N=1_000_000; Z=rng.random(N)+1-np.sqrt(1-rng.random(N)); t_=.8
+print('uniform X, g=1-(1-s)^2: F_mu(.8) %.4f, P(X+S<=.8) %.4f'%((1-t_)**3/3+t_-1/3,(Z<=t_).mean()))
+print('exponential X, g=1-exp(-2s): mean 1.5, E[X+S] %.3f'%(rng.exponential(1,N)+rng.exponential(.5,N)).mean())
