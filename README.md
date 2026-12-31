@@ -2,7 +2,7 @@
 
 Code and results for the manuscript
 
-> G. Oz and I. Bayramoglu, *Near-Miss-Aware SLO Risk via Fuzzy Ordering: Monitoring and Counterfactual Component Recommendation from Traces*.
+> G. Oz and I. Bayramoglu, *Fuzzy Ordering as a Near-Miss Risk Measure: Theory and Application to Service Latency Monitoring*.
 
 The fuzzy-ordering risk grades how close request latencies are to a fixed target instead of only counting violations. The code compares it with crisp, hinge, smoothing and drift monitors on 280 Train-Ticket traces, and evaluates a rule that recommends which component to speed up.
 
