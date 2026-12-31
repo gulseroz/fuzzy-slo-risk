@@ -32,7 +32,7 @@ PRIMARY = "q50"
 WIDTHS = [.05, .1, .15, .2, .25, .3, .35, .4, .45, .5]
 GRID = {"FUZZY": WIDTHS, "HINGE": WIDTHS, "EWMA": [.05, .1, .2, .3, .5], "CUSUM": [.5, 1., 1.5, 2.],
         "PAGE_HINKLEY": [.05, .25, .5, 1.], "VR": [None], "P95": [None], "P99": [None], "MEAN": [None], "KS": [None]}
-FIXED = {"FUZZY_FIXED": ("FUZZY", .1), "HINGE_FIXED": ("HINGE", .1)}  # original delta = 0.1 t
+FIXED = {"FUZZY_FIXED": ("FUZZY", .1), "HINGE_FIXED": ("HINGE", .1)}  # fixed width, delta = 0.1 t
 
 roll = lambda a, w=W: np.lib.stride_tricks.sliding_window_view(a, w)
 
