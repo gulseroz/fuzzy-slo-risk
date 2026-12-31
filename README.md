@@ -24,6 +24,7 @@ pip install -r requirements.txt
 python incident_experiment.py      # all scenarios, 280 traces, 5 replicates
 python summarize_incident.py       # tables and paired bootstrap intervals
 python make_incident_figures.py    # Figures 1-4, written to figures/
+python generator_experiment.py     # other membership functions, after incident_experiment.py
 python paper_checks.py             # window-label counts and recommendation intervals
 python theory_check.py             # numerical checks of the theory section
 python theory_risk_gap.py          # risk gap by band width
@@ -38,6 +39,7 @@ Random seeds are fixed.
 | `monitoring.csv` | one row per trace, replicate, scenario, FAR budget and method |
 | `band_width.csv` | recall and FAR of the fuzzy and hinge scores for each fixed band width |
 | `recommendation.csv` | component recommendations per detected incident |
+| `generators.csv`, `generator_recommendation.csv`, `generator_summary.csv` | fuzzy monitor with six membership functions |
 | `trace_stats.csv` | target, latency and anomaly-run statistics per trace |
 | `summary.csv`, `paired_differences.csv`, `recommendation_summary.csv` | aggregated results reported in the paper |
 
